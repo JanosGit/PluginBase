@@ -87,6 +87,9 @@ public:
      */
     using AudioProcessor::processBlock;
 
+    /** Same as above for the double version of processBlockBypassed */
+    using AudioProcessor::processBlockBypassed;
+
     /** Most plugins should not need this anyway */
     virtual void releaseResources() override {}
 
@@ -226,7 +229,7 @@ private:
 
     void numChannelsChanged() override
     {
-        if (currentSampleRate == 0.0)
+        if (juce::exactlyEqual (currentSampleRate, 0.0))
             currentSampleRate = 50e3;
 
         prepareResources (false, false, true);
