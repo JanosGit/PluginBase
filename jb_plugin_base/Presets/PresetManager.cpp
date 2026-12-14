@@ -179,6 +179,7 @@ void StateAndPresetManager::setStateInformation (const void* data, int sizeInByt
     auto xmlState = processor.getXmlFromBinary (data, sizeInBytes);
 
     if (xmlState.get() != nullptr)
+    {
         juce::ScopedLock scopedLock (parametersLock);
 
         if (xmlState->hasTagName (parameters.state.getType()))
@@ -189,7 +190,7 @@ void StateAndPresetManager::setStateInformation (const void* data, int sizeInByt
             if (presetNameLoaded.isNotEmpty())
                 storePreset (presetNameLoaded, true);
         }
-
+    }
 }
 
 void StateAndPresetManager::parameterChanged (const juce::String&, float)
